@@ -30,6 +30,10 @@ public class Position {
         this.quantity = this.quantity.subtract(quantity);
     }
 
+    public BigDecimal totalValueOfPosition(){
+        return this.quantity.multiply(this.average_price);
+    }
+
 
 
     public String getTicker() {

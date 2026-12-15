@@ -32,4 +32,8 @@ public class Portfolio {
             positions.remove(ticker);
         }
     }
+
+    public HashMap<String, Position> getPositions() {
+        return positions;
+    }
 }

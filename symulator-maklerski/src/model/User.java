@@ -9,6 +9,7 @@ public class User {
     private int ID;
     private String Username;
     private String  Password;
+    private BigDecimal Deposit = BigDecimal.valueOf(100);
     private BigDecimal balance;
     private LocalDate DateCreated;
     private Portfolio portfolio;
@@ -17,7 +18,7 @@ public class User {
         this.ID = ID;
         Username = username;
         Password = password;
-        this.balance = new BigDecimal(100);
+        this.balance = Deposit;
         this.portfolio = new Portfolio();
     }
 
@@ -26,6 +27,23 @@ public class User {
             throw new InsufficientFundException("Not enough funds");
         }
         this.balance = this.balance.subtract(amount);
+        return this.balance;
+    }
+
+    public BigDecimal DepositCash(BigDecimal cash){
+        if(cash.compareTo(BigDecimal.ZERO) <= 0){
+            throw new IllegalArgumentException("Deposit must be greater than zero");
+        }
+        this.balance.add(cash);
+        this.Deposit.add(cash);
+        return this.Deposit;
+    }
+
+    public BigDecimal increaseBalance(BigDecimal amount){
+        if(amount.compareTo(BigDecimal.ZERO) < 0){
+            throw new IllegalArgumentException("Amount must be greater than zero");
+        }
+        this.balance = this.balance.add(amount);
         return this.balance;
     }
 
@@ -39,5 +57,9 @@ public class User {
 
     public int getID() {
         return ID;
+    }
+
+    public BigDecimal getDeposit() {
+        return Deposit;
     }
 }
